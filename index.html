@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katherine Elizabeth - A Life Well Lived</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #faf8f3;
+            --warm-brown: #8b6f47;
+            --deep-brown: #4a3f35;
+            --soft-gold: #d4af37;
+            --sage: #9ca986;
+            --rust: #a0522d;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--cream);
+            color: var(--deep-brown);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--warm-brown) 0%, var(--deep-brown) 100%);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(156, 169, 134, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            opacity: 0.9;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .hero-quote {
+            max-width: 700px;
+            margin: 3rem auto 0;
+            font-size: 1.3rem;
+            font-style: italic;
+            padding: 2rem;
+            border-left: 4px solid var(--soft-gold);
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 2.5s ease-in;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--warm-brown);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--sage);
+        }
+
+        .quote-block {
+            background: linear-gradient(135deg, rgba(139, 111, 71, 0.08) 0%, rgba(156, 169, 134, 0.08) 100%);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-left: 6px solid var(--rust);
+            font-size: 1.25rem;
+            line-height: 1.9;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--warm-brown);
+            opacity: 0.2;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            font-family: Georgia, serif;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--soft-gold), var(--sage));
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.4rem;
+            top: 0.5rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--soft-gold);
+            border: 3px solid var(--cream);
+            box-shadow: 0 0 0 3px var(--warm-brown);
+        }
+
+        .timeline-year {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--rust);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-age {
+            color: var(--warm-brown);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(74, 63, 53, 0.08);
+        }
+
+        .historical-note {
+            background: rgba(156, 169, 134, 0.12);
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--deep-brown);
+        }
+
+        .historical-note::before {
+            content: '🌍 ';
+            margin-right: 0.5rem;
+        }
+
+        .wisdom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .wisdom-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(74, 63, 53, 0.1);
+            border-top: 4px solid var(--sage);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wisdom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(74, 63, 53, 0.15);
+        }
+
+        .wisdom-card h3 {
+            color: var(--warm-brown);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .photo-section {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(156, 169, 134, 0.1));
+            border-radius: 12px;
+        }
+
+        .photo-caption {
+            font-style: italic;
+            color: var(--warm-brown);
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--deep-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .highlight {
+            background: linear-gradient(180deg, transparent 60%, rgba(212, 175, 55, 0.3) 60%);
+            padding: 0 0.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: -2.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Katherine Elizabeth</h1>
+            <div class="subtitle">Kay • Born October 14, 1951</div>
+            <div class="hero-quote">
+                "If I die in my sleep tonight I will have no regrets. As far as I can tell His work is done in me. But I can not see the future. So I will just keep waking up as long as He lets me."
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">In Her Own Words</h2>
+            <div class="quote-block">
+                God had me where He wanted me and I did the best I could. I raised 4 successful children. They all are tax paying citizens with homes of their own. Half of them have college degrees and 3 of them finished high school, but none of them are incarcerated. That's a pretty damn good record these days. I have been married to the same man for almost 40 years. That is pretty impressive too. So you see, I'm nothing special but I don't lack anything either.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">The Early Years</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">October 14, 1951</div>
+                    <div class="timeline-age">Birth in Cement, Oklahoma</div>
+                    <div class="timeline-content">
+                        <p><strong>Born to Jesse and Billie Jean Tayloe</strong> in the home of her maternal grandparents, Chancey and Lillie Swarts. Of the 3 children the Tayloes had, Katherine was the only one not born in a hospital. Named after her paternal grandmother, Katherine Tayloe, and her maternal great-grandmother, Mary Elizabeth Franks.</p>
+                        <div class="historical-note">
+                            The Korean War was in full swing. President Truman was in office. The first color television broadcast happened this year.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1952</div>
+                    <div class="timeline-age">Age 1 - First Birthday in Okinawa</div>
+                    <div class="timeline-content">
+                        <p>Her father Jesse, a young soldier, was sent to Okinawa, Japan. He gave Billie an ultimatum: "My daughter and I will be leaving for Okinawa soon. Here is the courthouse. Go in and come back out with either a passport or divorce papers."</p>
+                        <p style="margin-top: 1rem;"><em>Katherine celebrated her first birthday party in Okinawa, Japan.</em></p>
+                        <div class="historical-note">
+                            Post-WWII American military families were building lives on bases overseas. Okinawa was a major U.S. military presence in Asia.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1956-1958</div>
+                    <div class="timeline-age">Ages 5-7 - Lincoln Elementary</div>
+                    <div class="timeline-content">
+                        <div class="quote-block">
+                            Would you believe I started school in 1956 at Lincoln Elementary School. Yes, the same one you, Mike and Crysti started in. I only went for two years, 1st and 2nd grade, but I remember them like they were yesterday. We bought green stamps for the government to show our patriotism, we had atomic bomb drills in which we had to all get under our desks, and we had savings accounts that we put a dime in every week to teach us thriftiness.
+                        </div>
+                        <p>She lived in her favorite house - made of rock, with a big fenced-in backyard and a tree. Grandma Swarts lived with them and made the world's best sugar cookies.</p>
+                        <div class="historical-note">
+                            The Cold War was intensifying. The Space Race began with Sputnik in 1957. Elvis Presley dominated popular music. "Duck and cover" drills were routine in American schools.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">About Grandma Swarts</h2>
+            <div class="quote-block">
+                She looked like the pictures you see of grandmothers in story books. She was short, round, soft, and her wrinkles were more like soft waves than sharp mountains. She almost NEVER said no. She always had something she had made for us when we came to visit her. I was her favorite ❤️, of course, and I loved staying with her.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Coming of Age</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1960s</div>
+                    <div class="timeline-age">Teenage Years</div>
+                    <div class="timeline-content">
+                        <div class="quote-block">
+                            I had a very active life. I played basketball, I was cheerleader, I was on a bowling league both as a teenager and an adult. I went to dances most weekends. My mom taught me to dance. 💃 We practiced in our socks on wood floors that were polished often.
+                        </div>
+                        <p>She began "real" work at 15 at Der Weinerschnitzel, a hot dog drive-through. That's where she met Frank.</p>
+                        <div class="historical-note">
+                            The Civil Rights Movement was transforming America. The Vietnam War escalated. Rock and roll defined youth culture.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">June 14, 1969</div>
+                    <div class="timeline-age">Age 17 - First Marriage</div>
+                    <div class="timeline-content">
+                        <p><strong>Married Frank Joe Zollars</strong> in Lawton, Oklahoma. She was 17 years old.</p>
+                        <div class="historical-note">
+                            Woodstock happened three months later. Man walked on the moon in July 1969. The counterculture movement was at its peak.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">March 4, 1970</div>
+                    <div class="timeline-age">Age 18 - First Child</div>
+                    <div class="timeline-content">
+                        <p><strong>Daughter Elizabeth Crystal (Crysti) was born</strong> in Lawton, Oklahoma.</p>
+                        <div class="quote-block">
+                            I was 18 when Crysti was born. It has been 48 years since I had 3 children. And 15 years since I've had 4. BUT that doesn't begin to tell the story of my child raising days.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">August 24, 1973</div>
+                    <div class="timeline-age">Age 21 - Second Child</div>
+                    <div class="timeline-content">
+                        <p><strong>Son Michael Joe was born</strong> in Lawton, Oklahoma.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1974</div>
+                    <div class="timeline-age">Age 23 - Divorce</div>
+                    <div class="timeline-content">
+                        <p>Divorced from Frank Joe Zollars after 5 years of marriage.</p>
+                        <div class="quote-block">
+                            Frank was supposed to have Crysti and Mike but he left them with mom and dad one night and never came back. So I gave mom half my salary and my landlord the other half. I walked to work and only ate one meal on the days I worked.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Building a New Life</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">April 14, 1975</div>
+                    <div class="timeline-age">Age 23 - Second Marriage</div>
+                    <div class="timeline-content">
+                        <p><strong>Married Terry Norman Overton</strong> in Wichita, Texas.</p>
+                        <div class="quote-block">
+                            Your dad came along and asked me to move in with him. I was really not in a position to be picky. Moving in with him (and his mother) let me get my babies back. It also allowed me to eat 7 days a week.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">September 17, 1977</div>
+                    <div class="timeline-age">Age 25 - Third Child</div>
+                    <div class="timeline-content">
+                        <p><strong>Daughter Terissa Kay "Tess" was born</strong> in Norfolk, Virginia.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1983</div>
+                    <div class="timeline-age">Age 32 - Second Divorce</div>
+                    <div class="timeline-content">
+                        <p>Divorced from Terry Norman Overton after 8 years of marriage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Finding Home</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">October 10, 1984</div>
+                    <div class="timeline-age">Age 32 - Third Marriage</div>
+                    <div class="timeline-content">
+                        <p><strong>Married Ronnie James Williams</strong> - a military wedding that would last nearly 40 years.</p>
+                        <div class="quote-block">
+                            I have been married to the same man for almost 40 years (October 10th this year). That is pretty impressive too.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">July 4, 1994</div>
+                    <div class="timeline-age">Age 42 - Fourth Child</div>
+                    <div class="timeline-content">
+                        <p><strong>Daughter Catherine Nicole was born</strong> in Tennessee.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">June 1995</div>
+                    <div class="timeline-age">Age 43 - Education Achievement</div>
+                    <div class="timeline-content">
+                        <p><strong>Bachelor of Social Work Degree, Summa Cum Laude</strong> from Austin Peay State University in Clarksville, Tennessee.</p>
+                        <div class="quote-block">
+                            I accomplished my goal of being able to counsel with children. I needed a Masters degree to do that. It was more than I bargained for but I got it done.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2006</div>
+                    <div class="timeline-age">Age 55 - Advanced Degree</div>
+                    <div class="timeline-content">
+                        <p><strong>Masters Degree in Counseling</strong> from Argosy University, Nashville, TN.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">A Life of Caring</h2>
+            <div class="quote-block">
+                From Austin to Stella there have been a lot in-between. Some were related. At 21 I was raising Frank's 15 year-old sister so she didn't have to go into foster care. At 19 I was raising my cousin's cousin because she was pregnant and lived in Geronimo where they wouldn't let pregnant girls stay in school. As you children were growing up each of you brought me your little strays and depending on their need I took care of them for however long they needed.
+            </div>
+
+            <p style="margin-top: 2rem;">Kay worked at HomeSafe in Lebanon, Tennessee, providing shelter and support for women fleeing domestic violence. Later, she worked as a therapist with Centerstone in school-based programs, creating grief support groups after a student's tragic death.</p>
+
+            <div class="quote-block">
+                Years later I got a nice e-mail from one of the group participants letting me know how much the group meant to her.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">What She's Seen and Done</h2>
+            <div class="wisdom-grid">
+                <div class="wisdom-card">
+                    <h3>Adventures</h3>
+                    <p>Dancing and bowling were her favorite things, but horse riding and walking on beaches ranked right up there. She's been to California many times, walked beaches on the Gulf and in Florida.</p>
+                </div>
+
+                <div class="wisdom-card">
+                    <h3>Cultural Experiences</h3>
+                    <p>A pig roast, an opera, a theatre, an ice skating performance, many rodeos, concerts, circuses, musical productions, comedy shows, and religious speaker performances (Joyce Meyer & Chandra Pierce).</p>
+                </div>
+
+                <div class="wisdom-card">
+                    <h3>The Dream</h3>
+                    <p>"Hawaii? I wanted the romance of the Elvis Presley movies. Walking the beaches at night with someone you love. Going to big pig roasts with Hawaiian dancers around a big fire drinking fancy drinks with flowers."</p>
+                </div>
+            </div>
+
+            <div class="quote-block" style="margin-top: 3rem;">
+                I really don't think I have missed out on anything that I really wanted except going to Hawaii. But all of that would have been much more fun when I was younger. Honestly there is very little I have wanted to do that I haven't done.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Career Journey</h2>
+            <div class="quote-block">
+                Careers were easy. First I started at 15 and 1/2 as a fast food server over my summer break to pay for my Princess phone... I worked as a waitress in a diner. I nearly starved to death... Then I landed the job with Scott's House of Flowers and worked there until I married dad.
+            </div>
+
+            <p style="margin-top: 2rem;">Her path led through:</p>
+            <ul style="margin: 1.5rem 0 1.5rem 2rem; line-height: 2;">
+                <li>Schlumberger (oil company - running faxes)</li>
+                <li>Receptionist and bookkeeper for her dad</li>
+                <li>Scott's House of Flowers</li>
+                <li>Maryland dry cleaners</li>
+                <li>PX in Texas</li>
+                <li>Newspaper volunteer work</li>
+                <li>Women's Shelter in Killeen, Texas (receptionist)</li>
+                <li>HomeSafe in Lebanon, Tennessee</li>
+                <li>Social worker with children and families</li>
+                <li>Therapist at Weems, then school-based</li>
+                <li>Foster care services</li>
+            </ul>
+
+            <div class="quote-block">
+                I retired from there and if I missed any in between they must have been insignificant. I miss the companionship of work friends, but not the getting out of bed in the morning to get there. I miss having a plan and a purpose for the day, but not having it dictated by someone who doesn't give a shit about me.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Milestones & Memories</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">September 25, 2001</div>
+                    <div class="timeline-age">Age 49</div>
+                    <div class="timeline-content">
+                        <p>Her father, Jesse Tilton Tayloe, passed away in Lawton, Oklahoma, at age 69.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">November 2, 2010</div>
+                    <div class="timeline-age">Age 59 - Five Generations</div>
+                    <div class="timeline-content">
+                        <p>A precious photograph captured five generations: Kay, her mother Billie Jean, daughter Crysti, granddaughter Sara, and great-granddaughter Athena Marlee.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-age">Age 59</div>
+                    <div class="timeline-content">
+                        <p><strong>Adopted Catherine Nicole Williams</strong> in Clarksville, Tennessee.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-age">Age 63 - Retirement</div>
+                    <div class="timeline-content">
+                        <p>Retired from social work in Clarksville, Tennessee.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">January 29, 2022</div>
+                    <div class="timeline-age">Age 70</div>
+                    <div class="timeline-content">
+                        <p>Her mother, Billie Jean Swarts, passed away in Dover, Tennessee, at age 89.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">October 13, 2024</div>
+                    <div class="timeline-age">Age 72 - Family Celebration</div>
+                    <div class="timeline-content">
+                        <p><strong>73rd Birthday Party</strong> at Loon Bay clubhouse in Bumpus Mills. Over 30 family members and friends gathered - children, grandchildren, great-grandchildren, and extended family for a day filled with food, laughter, and memories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Her Wisdom</h2>
+            
+            <div class="quote-block">
+                I lived a very hectic life getting here and there is NO way I could have done it on my own. I was blessed to have a family that loved me. My parents helped me out when I needed it. Aunt Jody and Uncle Emmit both helped me at just the times I needed them.
+            </div>
+
+            <div class="quote-block">
+                I have always hated others wasting my time. I can do an excellent job of that myself.
+            </div>
+
+            <div class="quote-block">
+                If I have to get up and go...GIVE ME SOMETHING VALUABLE TO DO!
+            </div>
+
+            <div class="photo-section">
+                <h3 style="color: var(--warm-brown); margin-bottom: 2rem; font-size: 2rem;">A Life of No Regrets</h3>
+                <div class="quote-block" style="text-align: left;">
+                    If I die in my sleep tonight I will have no regrets. As far as I can tell His work is done in me. But I can not see the future. So I will just keep waking up as long as He lets me.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Katherine Elizabeth Tayloe Williams</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Born October 14, 1951 • Cement, Oklahoma</p>
+        <p style="margin-top: 2rem; font-style: normal;">A life well lived • A mother who opened her heart to all who needed it</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for any internal links (if you add navigation)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
